@@ -210,14 +210,15 @@ Attack Workflow:
         }
         
         uint8_t faultValue;
-        if (faultHex.substr(0, 2) == "0x" || faultHex.substr(0, 2) == "0X") {
-            faultValue = std::stoul(faultHex, nullptr, 16);
-        } else {
-            faultValue = std::stoul(faultHex, nullptr, 16);
-        }
-        
-        if (faultValue == 0) {
-            std::cout << "Error: Fault value must be non-zero\n";
+        try {
+            unsigned long parsed = std::stoul(faultHex, nullptr, 16);
+            if (parsed == 0 || parsed > 0xFF) {
+                std::cout << "Error: Fault value must be a non-zero byte (0x01-0xFF)\n";
+                return;
+            }
+            faultValue = static_cast<uint8_t>(parsed);
+        } catch (...) {
+            std::cout << "Error: Invalid fault value (must be hex byte)\n";
             return;
         }
         

@@ -200,7 +200,7 @@ bool DFAAttack::recoverKey(Block& recovered_key) {
         if (columnCandidates[col].size() != 1) {
             std::cout << "Column " << col << " has " << columnCandidates[col].size() 
                       << " candidates (need exactly 1)" << std::endl;
-            if (columnCandidates[col].size() == 0) return false;
+            return false;
         }
     }
     
